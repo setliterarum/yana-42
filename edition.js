@@ -8,7 +8,7 @@ write('.whale','<defs><filter id="wash"><feTurbulence type="fractalNoise" baseFr
 $('.plant svg').style.filter='url(#wash)';
 write('#identity h2','СВОЙ ЧЕЛОВЕК<br><small>или «Приветик!»</small>');
 const signature=$('.signature');
-signature.innerHTML='<img src="yana.png" alt="Яна Родина"><div>Моя цифровая подпись<b>«—»</b><small>Длинное тире, кавычки-ёлочки и не более одной скобки в смайлике : )</small></div>';
+signature.innerHTML='<img decoding="async" loading="lazy" src="yana.webp" alt="Яна Родина"><div>Моя цифровая подпись<b>«—»</b><small>Длинное тире, кавычки-ёлочки и не более одной скобки в смайлике : )</small></div>';
 const studio=document.createElement('div');
 $('.terminal').before(studio);studio.className='studio';studio.append($('.terminal'),signature);
 write('.terminal .muted','По какому сообщению друзья опознали мошенника?');
@@ -27,7 +27,7 @@ $('.bookshelf').insertAdjacentHTML('afterbegin','<p class="shelf-label">🎙 Н�
 const blanket=$('.blanket');$('#missions').insertAdjacentHTML('beforebegin','<section id="wool"><div class="section-heading"><p class="eyebrow">05 / Долгосрочный проект</p><h2>Ещё один ряд.</h2><p>Когда начала вязать этот плед для Данилы, ему было три. Теперь ему одиннадцать. Почти готово : )</p></div></section>');$('#wool').append(blanket);
 write('.blanket','<div class="fabric"><div></div></div><label for="knit">Потяните за ниточку</label><div class="thread"><span>🧶</span><input id="knit" type="range" min="0" max="100" value="25"></div><p id="knit-result" class="feedback" aria-live="polite">На спицах — ещё один космический зигзаг.</p>');
 $('#knit').oninput=e=>{const v=e.target.value;$('.fabric div').style.clipPath='inset(0 '+(100-v)+'% 0 0)';$('#knit-result').textContent=v==100?'В симуляторе готово, в реальности скоро будет.':'Ряд за рядом — уже '+v+' %.'};
-write('#crew .eyebrow','04 / Наш экипаж');write('#crew h2','Все на борту.');write('#crew .section-heading > p:nth-of-type(2)','Мой муж Алексей, сыновья Данила и Юра. С нами кошка Алиса и двухлетняя овчарка Плотва.<br><br>Плотва скачет как кобыла — имя из «Ведьмака» ей впору. Встречные собачники не всегда узнают отсылку и придумывают свои позывные.');write('.dog-card','<img src="plotva.jpg" alt="Плотва на руках во время зимней прогулки">');write('#dog-result','Как позвать овчарку?');all('[data-name]').forEach(b=>b.onclick=()=>$('#dog-result').textContent=b.dataset.name==='Плотва'?'Плотва! Уши на месте, связь установлена.':b.dataset.name+'? Так на прогулке меня уже называли : )');
+write('#crew .eyebrow','04 / Наш экипаж');write('#crew h2','Все на борту.');write('#crew .section-heading > p:nth-of-type(2)','Мой муж Алексей, сыновья Данила и Юра. С нами кошка Алиса и двухлетняя овчарка Плотва.<br><br>Плотва скачет как кобыла — имя из «Ведьмака» ей впору. Встречные собачники не всегда узнают отсылку и придумывают свои позывные.');write('.dog-card','<img decoding="async" loading="lazy" src="plotva.webp" alt="Плотва на руках во время зимней прогулки">');write('#dog-result','Как позвать овчарку?');all('[data-name]').forEach(b=>b.onclick=()=>$('#dog-result').textContent=b.dataset.name==='Плотва'?'Плотва! Уши на месте, связь установлена.':b.dataset.name+'? Так на прогулке меня уже называли : )');
 write('#missions .eyebrow','06 / Ответ есть. Теперь нужен план.');write('.back','Есть контакт! Вернуться к началу ↑');
 all('.mission').forEach((b,i)=>{b.dataset.icon=['⏳','🎙️','👟'][i];b.onclick=()=>{b.classList.toggle('chosen');b.setAttribute('aria-pressed',String(b.classList.contains('chosen')));b.querySelector('.check').textContent=b.classList.contains('chosen')?'✓':'↗';write('#mission-result','Миссий с вашей поддержкой — '+all('.mission.chosen').length)}});
 const sections=all('main section');
@@ -49,10 +49,10 @@ const notes=['Здесь живёт Яна. Если мимо проплывёт
 function guideNote(){const line=innerHeight*.5;const i=sections.findIndex(s=>{const r=s.getBoundingClientRect();return r.top<=line&&r.bottom>line});guide.querySelector('p').textContent=notes[i<0?6:i]}
 function toggleGuide(open){guide.classList.toggle('open',open);guide.querySelector('article').hidden=!open;guide.querySelector('.guide-tab').setAttribute('aria-expanded',String(open));if(open)guideNote();else guide.querySelector('.guide-tab').focus()}
 guide.querySelector('.guide-tab').onclick=()=>toggleGuide(!guide.classList.contains('open'));guide.querySelector('.guide-close').onclick=()=>toggleGuide(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&guide.classList.contains('open'))toggleGuide(false)});addEventListener('scroll',()=>{if(guide.classList.contains('open'))guideNote()},{passive:true});
-guide.querySelector('article').insertAdjacentHTML('afterbegin','<img class="film-guide" src="guide.jpg" alt="Путеводитель из экранизации 2005 года">');
+guide.querySelector('article').insertAdjacentHTML('afterbegin','<img class="film-guide" src="guide.webp" alt="Путеводитель из экранизации 2005 года">');
 
-$('.whale').outerHTML='<img class="whale" src="art/whale.png" alt="" style="--depth:.8" data-depth=".8">';
-$('.plant svg').outerHTML='<img src="art/plant.png" alt="">';
+$('.whale').outerHTML='<img fetchpriority="high" class="whale" src="art/whale.webp" alt="" style="--depth:.8" data-depth=".8">';
+$('.plant svg').outerHTML='<img src="art/plant.webp" alt="">';
 $('.giant-number use').setAttribute('stroke-width','19');
 $('.giant-number use').setAttribute('stroke-linejoin','round');
 $('.guide-tab').textContent='';
@@ -86,17 +86,17 @@ function startHour(){
 startHour();$('.reset').onclick=startHour;
 const shelf=$('.bookshelf');
 const volumes=all('.book').map(b=>({title:b.querySelector('strong').innerText.replace(/\s+/g,' '),detail:b.dataset.book}));
-shelf.innerHTML='<p>Нажмите на книгу</p><div class="hover-shelf"><div class="volumes"></div><img src="art/shelf.png" alt=""></div><p id="book-result" class="feedback" aria-live="polite"></p>';
+shelf.innerHTML='<p>Нажмите на книгу</p><div class="hover-shelf"><div class="volumes"></div><img decoding="async" loading="lazy" src="art/shelf.webp" alt=""></div><p id="book-result" class="feedback" aria-live="polite"></p>';
 volumes.forEach(({title,detail},i)=>{
  const b=document.createElement('button');b.className='volume';b.ariaLabel=title;b.setAttribute('aria-expanded','false');
- b.style.setProperty('--spine','url(art/spine'+(i+1)+'.png)');b.style.setProperty('--spread','url(art/open'+(i+1)+'.png)');
+ b.style.setProperty('--spine','url(art/spine'+(i+1)+'.webp)');b.style.setProperty('--spread','url(art/open'+(i+1)+'.webp)');
  b.innerHTML='<span>'+title+'</span><b>'+(i===3?'Озвучить':'Переозвучить')+'</b>';
  $('.volumes').append(b);
  b.onclick=()=>{const open=!b.classList.contains('spread');all('.volume').forEach(v=>{v.classList.toggle('spread',open&&v===b);v.setAttribute('aria-expanded',String(open&&v===b))});$('#book-result').textContent=open?detail:''};
 });
-write('.dog-card',['art/child1.jpg','plotva.jpg','art/child2.png','art/alisa.jpg'].map((src,i)=>'<figure style="--i:'+i+'"><img src="'+src+'" alt="'+['Семейный портрет','Плотва на зимней прогулке','Семейный портрет','Кошка Алиса'][i]+'"></figure>').join(''));
-write('.thread span','<img src="art/yarn.png" alt="">');
-all('.mission').forEach((b,i)=>b.style.setProperty('--sticker','url(art/'+['clock','mic','shoes'][i]+'.png)'));
+write('.dog-card',['art/child1.webp','plotva.webp','art/child2.webp','art/alisa.webp'].map((src,i)=>'<figure style="--i:'+i+'"><img decoding="async" loading="lazy" src="'+src+'" alt="'+['Семейный портрет','Плотва на зимней прогулке','Семейный портрет','Кошка Алиса'][i]+'"></figure>').join(''));
+write('.thread span','<img decoding="async" loading="lazy" src="art/yarn.webp" alt="">');
+all('.mission').forEach((b,i)=>b.style.setProperty('--sticker','url(art/'+['clock','mic','shoes'][i]+'.webp)'));
 $('.back').before($('footer'));write('footer','<strong>Всего хорошего и спасибо за рыбу.</strong>');write('.back','Вернуться к началу ↑');
 all('.next').forEach(a=>a.remove());
 const onward=document.createElement('a');onward.className='onward';onward.textContent='Следующий экран ↓';$('header').append(onward);
@@ -116,7 +116,7 @@ answers.forEach((b,i)=>b.onclick=()=>{
 $('.name-buttons').insertAdjacentHTML('beforebegin','<p class="dog-question">Как позвать собаку?</p>');
 write('#dog-result','');
 write('.work-panel > p','Перетащите дела на часовую шкалу. Соберите хотя бы один макет и запланируйте отправку. Нажмите на добавленный блок, чтобы убрать его.');
-$('.work-panel').insertAdjacentHTML('afterbegin','<img class="game-clock" src="art/clock.png" alt="">');
+$('.work-panel').insertAdjacentHTML('afterbegin','<img class="game-clock" src="art/clock.webp" alt="">');
 tasks[2][1]=5;tasks.push(['Ответить на письмо',10],['Поставить чайник',5]);
 function newSchedule(){
  const scheduled=new Set();let total=0;
